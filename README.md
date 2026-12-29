@@ -1,75 +1,139 @@
 # 🎨 AI Comic Strip Generator
 
-This project generates a 4-panel comic strip (text + images) based on a user-provided story idea and tone using Generative AI.
+An AI-powered web application that transforms story ideas into creative four-panel comic strips. Enter a story prompt, choose a tone, and generate a comic with AI-written captions and AI-generated images.
 
-## Project Overview
+## ✨ Features
 
-The user enters a story concept on a simple web interface. The Flask backend then communicates with two AI APIs:
-1.  **Hugging Face Inference API**: To generate a creative 4-panel script with captions and detailed image descriptions.
-2.  **Stability AI API**: To generate an image for each of the four panel descriptions.
+- 📝 **Story Input:** Provide your own story idea.
+- 🎭 **Multiple Tones:** Choose from Funny, Dramatic, Sad, Wholesome, and Sci-Fi.
+- 🤖 **AI Story Generation:** Uses Groq to generate a four-panel comic script with captions and visual descriptions.
+- 🖼️ **AI Image Generation:** Uses the Hugging Face Inference API with Stable Diffusion XL to generate panel images.
+- 🎨 **Comic Display:** View the generated panels in a grid layout.
+- 📄 **PDF Export:** Save the generated comic as a PDF.
 
-The final comic strip is displayed on the webpage, with an option to save it as a PDF.
+## 🛠️ Technologies Used
 
-## Technologies Used
-- **Backend**: Python, Flask
-- **Frontend**: HTML, CSS, JavaScript
-- **AI APIs**:
-    - Stability AI API (for Image Generation)
-    - Hugging Face Inference API (for Text Generation)
-- **Add-ons**: jsPDF and html2canvas for PDF generation.
+**Backend**
+- Python
+- Flask
+- Groq API
+- Hugging Face Inference API
+- Requests
 
-## Setup and Installation
+**Frontend**
+- HTML
+- CSS
+- JavaScript
 
-Follow these steps to get the project running on your local machine.
+**AI Models and Libraries**
+- `openai/gpt-oss-20b` through Groq
+- `stabilityai/stable-diffusion-xl-base-1.0` through Hugging Face
+- jsPDF
+- html2canvas
 
-### Prerequisites
-- Python 3.8 or higher
-- `pip` (Python package installer)
-- Access to a web browser
+## 📂 Project Structure
 
-### 1. Clone the Repository
-```bash
-git clone <your-repository-url>
-cd comic-strip-generator
+```text
+comicstrip/
+├── app.py
+├── requirements.txt
+├── .gitignore
+├── templates/
+│   └── index.html
+└── static/
+    ├── css/
+    │   └── style.css
+    └── js/
+        └── script.js
 ```
 
-### 2. Create a Virtual Environment
-It's highly recommended to use a virtual environment to manage project dependencies.
-```bash
-# For Windows
-python -m venv venv
-venv\Scripts\activate
+## ⚙️ Installation and Setup
 
-# For macOS/Linux
-python3 -m venv venv
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/chaithranarendrabhandarkar2004/comicstrip.git
+cd comicstrip
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows**
+```bash
+venv\Scripts\activate
+```
+
+**macOS / Linux**
+```bash
 source venv/bin/activate
 ```
 
-### 3. Install Dependencies
-Install all the required Python packages from the `requirements.txt` file.
+### 3. Install dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Set Up API Keys
-This project requires API keys from Stability AI and Hugging Face.
+The requirements file should include Flask, Requests, python-dotenv, and Groq.
 
-1.  **Create a `.env` file** in the root directory of the project (`comic-strip-generator/`).
-2.  **Get your API keys:**
-    - **Stability AI**: Go to the [Stability AI Platform](https://platform.stability.ai/account/keys) and get your API key.
-    - **Hugging Face**: Go to your [Hugging Face profile settings](https://huggingface.co/settings/tokens) and create an Access Token.
-3.  **Add the keys to your `.env` file** like this:
+### 4. Configure API keys
 
-    ```
-    STABILITY_API_KEY="your_stability_ai_api_key_here"
-    HUGGINGFACE_API_TOKEN="your_huggingface_api_token_here"
-    ```
+Create a `.env` file in the project root:
 
-### 5. Run the Flask Application
-Once the setup is complete, you can run the application with a single command:
-```bash
-flask run
+```env
+GROQ_KEY=your_groq_api_key
+HUGGING_FACE_TOKEN=your_hugging_face_token
 ```
 
-Open your web browser and navigate to `http://127.0.0.1:5000` to see the application in action!
-# comicstrip
+Obtain API credentials from:
+
+- [Groq Console](https://console.groq.com/keys)
+- [Hugging Face](https://huggingface.co/settings/tokens)
+
+**Important:** Keep your `.env` file private. Never upload API keys to GitHub.
+
+### 5. Run the application
+
+```bash
+python app.py
+```
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+## 🚀 How It Works
+
+1. Enter a story idea in the web interface.
+2. Select a preferred story tone.
+3. The Flask backend sends the prompt to Groq.
+4. Groq generates four comic captions and corresponding visual descriptions.
+5. The Hugging Face image-generation endpoint creates an image for each panel.
+6. The frontend displays the completed comic strip.
+7. Export the comic as a PDF.
+
+## 🔮 Future Improvements
+
+- Improve error handling and API response validation.
+- Add more comic styles and customization options.
+- Allow users to download individual panels.
+- Improve PDF layout and export quality.
+- Add options to regenerate individual panels.
+
+## 👨‍💻 Author
+
+**Chaithra Narendrabhandarkar**
+
+[GitHub Profile](https://github.com/chaithranarendrabhandarkar2004)
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
